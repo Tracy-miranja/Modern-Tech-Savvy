@@ -63,9 +63,6 @@
             </div>
         </div>
         @empty
-        <tr>
-            <td colspan="4">No businesses found.</td>
-        </tr>
         @endforelse
     </tbody>
 </table>

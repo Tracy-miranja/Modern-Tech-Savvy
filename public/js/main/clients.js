@@ -19,6 +19,7 @@ window.getClients = async function (page = 1) {
                 pageLength: 10,
                 searching: true,
                 ordering: true,
+                language: { emptyTable: 'No businesses found.' },
             });
         }
     } catch (error) {
