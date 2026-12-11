@@ -25,10 +25,7 @@
                                         </td>
                                     </tr>
                                     @empty
-                                    <tr>
-                                        <td colspan="2" class="text-center">No P9 forms available yet - a year needs at least one closed payroll run first.</td>
-                                    </tr>
-                                    @endforelse
+@endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -47,7 +44,7 @@
             searching: true,
             ordering: true,
             paging: true,
-            language: { search: "Filter:" },
+            language: { search: "Filter:", emptyTable: "No P9 forms available yet - a year needs at least one closed payroll run first." },
             order: [[0, 'desc']],
         });
     });

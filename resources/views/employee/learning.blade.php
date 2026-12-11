@@ -62,10 +62,7 @@
                                         </td>
                                     </tr>
                                     @empty
-                                    <tr>
-                                        <td colspan="7" class="text-center">You have no courses or training assigned to you yet.</td>
-                                    </tr>
-                                    @endforelse
+@endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -84,7 +81,7 @@
             searching: true,
             ordering: true,
             paging: true,
-            language: { search: "Filter:" },
+            language: { search: "Filter:", emptyTable: "You have no courses or training assigned to you yet." },
         });
     });
     </script>

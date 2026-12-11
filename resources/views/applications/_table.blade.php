@@ -101,10 +101,7 @@
         </td>
       </tr>
     @empty
-      <tr>
-        <td colspan="8" class="text-center text-muted">No applications found.</td>
-      </tr>
-    @endforelse
+@endforelse
   </tbody>
 </table>
 

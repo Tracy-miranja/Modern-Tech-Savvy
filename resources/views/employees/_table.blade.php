@@ -48,12 +48,7 @@
                 </td>
             </tr>
             @empty
-            <tr>
-                <td colspan="7" class="text-center text-muted py-4">
-                    <i class="fa fa-info-circle me-2"></i> No employees found.
-                </td>
-            </tr>
-            @endforelse
+@endforelse
         </tbody>
     </table>
 </div>

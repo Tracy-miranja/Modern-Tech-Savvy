@@ -55,10 +55,7 @@
                 <td>{{ $data['days_in_month'] ?? 0 }}</td>
             </tr>
             @empty
-            <tr>
-                <td colspan="21" class="text-center">No payroll data available</td>
-            </tr>
-            @endforelse
+@endforelse
         </tbody>
     </table>
 </div>

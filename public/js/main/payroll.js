@@ -135,7 +135,7 @@ const previewPayroll = async function () {
             searching: true,
             ordering: true,
             paging: true,
-            language: { search: "Filter:" }
+            language: { search: "Filter:", emptyTable: "No payroll data available" }
         });
     } catch (error) {
         $previewLoader.hide();

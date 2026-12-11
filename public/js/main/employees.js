@@ -17,6 +17,7 @@ function initializeDataTable() {
         responsive: true,
         pageLength: 10,
         searching: false,
+        language: { emptyTable: 'No employees found.' },
         serverSide: true,
         processing: true,
         ajax: {

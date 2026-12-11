@@ -38,10 +38,7 @@
                                         </td>
                                     </tr>
                                     @empty
-                                    <tr>
-                                        <td colspan="4" class="text-center">No payslips found.</td>
-                                    </tr>
-                                    @endforelse
+@endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -61,7 +58,8 @@
             ordering: true,
             paging: true,
             language: {
-                search: "Filter:"
+                search: "Filter:",
+                emptyTable: "No payslips found."
             },
             order: [
                 [0, 'desc'],

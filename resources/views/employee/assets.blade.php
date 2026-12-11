@@ -28,10 +28,7 @@
                                         <td>{{ $assignment->assigned_at?->format('d M Y') ?? '-' }}</td>
                                     </tr>
                                     @empty
-                                    <tr>
-                                        <td colspan="6" class="text-center">You have no assets currently assigned to you.</td>
-                                    </tr>
-                                    @endforelse
+@endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -50,7 +47,7 @@
             searching: true,
             ordering: true,
             paging: true,
-            language: { search: "Filter:" },
+            language: { search: "Filter:", emptyTable: "You have no assets currently assigned to you." },
             order: [[5, 'desc']],
         });
     });

@@ -38,7 +38,7 @@ window.getLeaveEntitlements = async function (page = 1, leave_period = null) {
     let data = { page: page, leave_period_slug: leave_period };
     const leaveEntitlements = await leaveEntitlementsService.fetch(data);
     $('#leaveEntitlementsContainer').html(leaveEntitlements);
-    new DataTable('#leaveEntitlementsTable');
+    new DataTable('#leaveEntitlementsTable', { language: { emptyTable: 'No entitlements found for the selected period.' } });
   } catch (error) {
     console.error("Error loading entitlements table:", error);
   }
