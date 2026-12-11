@@ -9,6 +9,10 @@ return new class extends Migration
 
     public function up(): void
     {
+        if (Schema::hasColumn('leave_requests', 'attachment')) {
+            return;
+        }
+
         Schema::table('leave_requests', function (Blueprint $table) {
             $table->string('attachment')->nullable()->after('reason');
         });

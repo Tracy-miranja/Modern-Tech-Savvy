@@ -14,6 +14,11 @@ class ReliefSeeder extends Seeder
         $business = Business::where('slug', config('business.main_slug'))->first()
             ?? Business::first();
 
+        if (!$business) {
+            $this->command?->warn('ReliefSeeder skipped: no business exists yet.');
+            return;
+        }
+
         $reliefs = [
             [
                 'business_id' => $business->id,

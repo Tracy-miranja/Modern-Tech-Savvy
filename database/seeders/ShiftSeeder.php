@@ -14,6 +14,11 @@ class ShiftSeeder extends Seeder
         $businessId = \App\Models\Business::where('slug', config('business.main_slug'))->value('id')
             ?? \App\Models\Business::query()->value('id');
 
+        if (!$businessId) {
+            $this->command?->warn('ShiftSeeder skipped: no business exists yet.');
+            return;
+        }
+
         $shifts = [
             ['business_id' => $businessId, 'name' => 'Morning Shift', 'slug' => 'morning-shift', 'start_time' => '08:00', 'end_time' => '16:00', 'description' => 'Standard morning shift', 'is_active' => true],
             ['business_id' => $businessId, 'name' => 'Afternoon Shift', 'slug' => 'afternoon-shift', 'start_time' => '16:00', 'end_time' => '00:00', 'description' => 'Standard afternoon shift', 'is_active' => true],

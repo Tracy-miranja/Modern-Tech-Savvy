@@ -12,12 +12,17 @@ class AllowanceSeeder extends Seeder
     public function run()
     {
 
+        $businessId = \App\Models\Business::where('slug', config('business.main_slug'))->value('id')
+            ?? \App\Models\Business::query()->value('id');
+
+        if (!$businessId) {
+            $this->command?->warn('AllowanceSeeder skipped: no business exists yet.');
+            return;
+        }
+
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
         DB::table('allowances')->truncate();
-
-        $businessId = \App\Models\Business::where('slug', config('business.main_slug'))->value('id')
-            ?? \App\Models\Business::query()->value('id');
 
         $allowances = [
             [

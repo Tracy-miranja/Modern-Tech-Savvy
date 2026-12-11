@@ -11,9 +11,14 @@ class DeductionSeeder extends Seeder
     public function run()
     {
 
-        DB::table('deductions')->truncate();
+        $businessId = DB::table('businesses')->where('id', 1)->value('id');
 
-        $businessId = 1;
+        if (!$businessId) {
+            $this->command?->warn('DeductionSeeder skipped: business #1 does not exist.');
+            return;
+        }
+
+        DB::table('deductions')->truncate();
 
         $deductions = [
             [
