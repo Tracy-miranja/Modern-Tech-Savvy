@@ -199,7 +199,7 @@ return [
     |
     */
 
-    'same_site' => env('SESSION_SAME_SITE', 'none'),
+    'same_site' => env('SESSION_SAME_SITE', 'lax'),
 
     /*
     |--------------------------------------------------------------------------
@@ -213,11 +213,5 @@ return [
     */
 
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
-    'driver' => env('SESSION_DRIVER', 'database'),
-   'same_site' => env('SESSION_SAME_SITE', 'lax'),
-'secure' => env('SESSION_SECURE_COOKIE', false),
-'domain' => env('SESSION_DOMAIN', '127.0.0.1'),
-
-    'http_only' => true,
 
 ];
