@@ -26,10 +26,6 @@ return new class extends Migration
           ->nullOnDelete();
 
     $table->unsignedBigInteger('personnel_position_id')->nullable();
-    $table->foreign('personnel_position_id')
-          ->references('id')
-          ->on('personnel_positions')
-          ->nullOnDelete();
 
     $table->unsignedTinyInteger('level')->default(1);
     $table->unsignedSmallInteger('sort_order')->default(999);

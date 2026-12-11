@@ -12,7 +12,7 @@ class CreateReliefsTable extends Migration
             $table->id();
             $table->foreignId('business_id')->nullable()->constrained()->onDelete('cascade');
             $table->string('type')->default('deductible_after_tax');
-            $table->foreignId('location_id')->nullable()->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('location_id')->nullable();
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('greatest_or_least_of')->default('least');
